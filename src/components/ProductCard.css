@@ -1,0 +1,131 @@
+/* ProductCard.css */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-img-wrap {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--off-white);
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.07);
+}
+
+.product-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0,57,122,0.08));
+  transition: var(--transition);
+}
+
+.product-card:hover .product-overlay {
+  background: linear-gradient(to bottom, transparent 30%, rgba(0,57,122,0.15));
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.product-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.product-name {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-dark);
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+.product-desc {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.product-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.product-specs li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-mid);
+}
+
+.spec-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue-primary);
+  flex-shrink: 0;
+}
+
+.product-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.product-wa-btn {
+  flex: 1;
+  justify-content: center;
+  font-size: 13.5px;
+  padding: 10px 14px;
+}
+
+.product-detail-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--blue-mid);
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.product-detail-link:hover {
+  background: var(--blue-pale);
+}
+
+/* Featured variant */
+.product-card-featured .product-img-wrap {
+  aspect-ratio: 16/10;
+}
+
+.product-card-featured .product-name {
+  font-size: 22px;
+}
