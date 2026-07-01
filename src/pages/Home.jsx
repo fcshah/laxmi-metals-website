@@ -44,7 +44,7 @@ export default function Home() {
           <div className="hero-text animate-fadeUp">
             <div className="hero-badge">
               <span className="hero-badge-dot" />
-              Trusted Metal Stockist Since 2000+
+              Trusted Metal Stockist Since 1970+
             </div>
             <h1 className="hero-title">
               Premium Quality<br />
