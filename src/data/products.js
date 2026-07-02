@@ -219,15 +219,27 @@ export const products = [
 
   {
     id: 15,
-    name: 'Nickel Silver Wire',
-    slug: 'nickel-silver-wire',
+    name: 'Nickel Silver Sheet',
+    slug: 'nickel-silver-sheet',
     category: 'German Silver',
     image: '/images/nickel_silver_wire.png',
     description: 'German Silver (Nickel Silver) wire in various gauges — bright silvery finish, ideal for jewelry and precision engineering.',
-    longDescription: 'Nickel Silver Wire from Laxmi Metals offers excellent spring properties and a lustrous silvery appearance without any silver content. Available in a wide range of gauges from very fine wires to heavier gauges for structural use.',
+    longDescription: 'Nickel Silver Sheet from Laxmi Metals offers excellent spring properties and a lustrous silvery appearance without any silver content. Available in a wide range of gauges from very fine wires to heavier gauges for structural use.',
     specs: ['Composition: Cu-Zn-Ni alloy', 'Gauge: 26 SWG – 10 SWG', 'Temper: Soft / Half-hard / Hard', 'Form: Coils / Spools'],
     applications: ['Jewelry and accessories', 'Springs and clips', 'Electrical resistors', 'Musical instrument strings'],
-    whatsappMsg: 'Hi, I am interested in Nickel Silver Wire (German Silver). Please share specifications and pricing.',
+    whatsappMsg: 'Hi, I am interested in Nickel Silver Sheet (German Silver). Please share specifications and pricing.',
+  },
+  {
+    id: 25,
+    name: 'Nickel Silver Sheet Coil',
+    slug: 'nickel-silver-sheet-coil',
+    category: 'German Silver',
+    image: '/images/nickel_silver_coil.png',
+    description: 'German Silver (Nickel Silver) sheet coils in various gauges with a lustrous finish.',
+    longDescription: 'Nickel Silver Sheet Coils offer excellent corrosion resistance and formability, with a bright silvery appearance. Ideal for continuous stamping, jewelry making, and precision components.',
+    specs: ['Composition: Cu-Zn-Ni alloy', 'Thickness: 0.1mm - 5mm', 'Width: Custom slit', 'Form: Coils'],
+    applications: ['Precision stamping', 'Springs', 'Musical instruments', 'Electronics'],
+    whatsappMsg: 'Hi, I am interested in Nickel Silver Sheet Coil. Please share specifications and pricing.',
   },
 
   // ── ALUMINIUM ─────────────────────────────────────────────────────
