@@ -1,5 +1,5 @@
 import { MessageCircle, Tag, ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { getWhatsAppURL } from '../data/products';
 import './ProductCard.css';
 
@@ -59,7 +59,7 @@ export default function ProductCard({ product, featured = false }) {
             </svg>
             Enquire Now
           </a>
-          <Link to={`/products/${product.slug}`} className="product-detail-link">
+          <Link href={`/products/${product.slug}`} className="product-detail-link">
             Details <ChevronRight size={14} />
           </Link>
         </div>

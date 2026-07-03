@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Phone, Mail, MapPin, ArrowRight, ExternalLink } from 'lucide-react';
 import './Footer.css';
 
@@ -29,7 +29,7 @@ export default function Footer() {
         <div className="container footer-grid">
           {/* Brand */}
           <div className="footer-brand">
-            <Link to="/" className="footer-logo">
+            <Link href="/" className="footer-logo">
               <img src="/logo.svg" alt="Laxmi Metals Logo" style={{ height: '56px', width: 'auto' }} />
             </Link>
             <p className="footer-desc">
@@ -60,7 +60,7 @@ export default function Footer() {
             <ul className="footer-links">
               {quickLinks.map(l => (
                 <li key={l.to}>
-                  <Link to={l.to} className="footer-link">
+                  <Link href={l.to} className="footer-link">
                     <ArrowRight size={13} /> {l.label}
                   </Link>
                 </li>
@@ -74,7 +74,7 @@ export default function Footer() {
             <ul className="footer-links">
               {products.map(p => (
                 <li key={p.label}>
-                  <Link to={p.to} className="footer-link">
+                  <Link href={p.to} className="footer-link">
                     <ArrowRight size={13} /> {p.label}
                   </Link>
                 </li>
@@ -119,7 +119,7 @@ export default function Footer() {
         <div className="container footer-bottom-inner">
           <p>© {year} Laxmi Metals. All rights reserved.</p>
           <p>
-            Designed with ❤️ by <Link to="https://hexafive.org">Hexafive</Link> |{' '}
+            Designed with ❤️ by <Link href="https://hexafive.org">Hexafive</Link> |{' '}
             <a href="mailto:sales@laxmimetals.co">support@hexafive.org</a>
           </p>
         </div>

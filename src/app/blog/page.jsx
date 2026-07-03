@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight, Calendar, Clock, Tag } from 'lucide-react';
 import './Blog.css';
 
@@ -299,10 +298,6 @@ const blogPosts = [
 export { blogPosts };
 
 export default function Blog() {
-  useEffect(() => {
-    document.title = 'Blog — Laxmi Metals | Metal Industry Insights & Guides';
-    window.scrollTo(0, 0);
-  }, []);
 
   return (
     <main className="blog-page">
@@ -321,7 +316,7 @@ export default function Blog() {
       <div className="container blog-content">
         {/* Featured post */}
         <div className="blog-featured">
-          <Link to={`/blog/${blogPosts[0].slug}`} className="featured-post-link">
+          <Link href={`/blog/${blogPosts[0].slug}`} className="featured-post-link">
             <div className="featured-post card">
               <div className="featured-img-wrap">
                 <img src={blogPosts[0].image} alt={blogPosts[0].title} className="featured-img" />
@@ -343,7 +338,7 @@ export default function Blog() {
         {/* Grid */}
         <div className="blog-grid">
           {blogPosts.slice(1).map(post => (
-            <Link key={post.id} to={`/blog/${post.slug}`} className="blog-card-link">
+            <Link key={post.id} href={`/blog/${post.slug}`} className="blog-card-link">
               <article className="blog-card card">
                 <div className="blog-card-img-wrap">
                   <img src={post.image} alt={post.title} className="blog-card-img" />
@@ -364,7 +359,7 @@ export default function Blog() {
 
         {/* SEO note */}
         <div className="blog-seo-strip">
-          <p>Looking for specific metal products? <Link to="/products">Browse our full catalog</Link> or <a href="https://wa.me/919426470442" target="_blank" rel="noopener noreferrer">chat with us on WhatsApp</a> for instant quotes.</p>
+          <p>Looking for specific metal products? <Link href="/products">Browse our full catalog</Link> or <a href="https://wa.me/919426470442" target="_blank" rel="noopener noreferrer">chat with us on WhatsApp</a> for instant quotes.</p>
         </div>
       </div>
     </main>

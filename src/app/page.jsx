@@ -1,14 +1,10 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight, Shield, Truck, Award, Users, Phone, CheckCircle2, Star } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { products, getWhatsAppURL } from '../data/products';
 import './Home.css';
 
 export default function Home() {
-  useEffect(() => {
-    document.title = 'Laxmi Metals — Premium Copper, Brass & Metal Supplier in India';
-  }, []);
 
   const featuredProducts = products.slice(0, 6);
 
@@ -57,7 +53,7 @@ export default function Home() {
               Best prices. Pan-India delivery.
             </p>
             <div className="hero-actions">
-              <Link to="/products" className="btn btn-primary hero-cta">
+              <Link href="/products" className="btn btn-primary hero-cta">
                 View Our Products <ArrowRight size={18} />
               </Link>
               <a
@@ -113,7 +109,7 @@ export default function Home() {
                 All available in ready stock for immediate dispatch.
               </p>
             </div>
-            <Link to="/products" className="btn btn-outline view-all-btn">
+            <Link href="/products" className="btn btn-outline view-all-btn">
               View All Products <ArrowRight size={16} />
             </Link>
           </div>
@@ -125,7 +121,7 @@ export default function Home() {
           </div>
 
           <div style={{ textAlign: 'center', marginTop: '48px' }}>
-            <Link to="/products" className="btn btn-primary">
+            <Link href="/products" className="btn btn-primary">
               View All Products <ArrowRight size={18} />
             </Link>
           </div>
@@ -161,7 +157,7 @@ export default function Home() {
               { name: 'Copper Products', items: '3 Products', img: '/images/copper_wire.png', filter: 'Copper' },
               { name: 'Brass Products', items: '7 Products', img: '/images/brass_sheet.png', filter: 'Brass' },
             ].map(cat => (
-              <Link key={cat.name} to={`/products?cat=${cat.filter}`} className="cat-card">
+              <Link key={cat.name} href={`/products?cat=${cat.filter}`} className="cat-card">
                 <img src={cat.img} alt={cat.name} className="cat-img" />
                 <div className="cat-overlay" />
                 <div className="cat-info">

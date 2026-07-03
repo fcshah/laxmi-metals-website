@@ -1,13 +1,9 @@
-import { useEffect } from 'react';
+
 import { Phone, Mail, MapPin, CheckCircle2, Award, Users, Package, Shield } from 'lucide-react';
-import { getWhatsAppURL } from '../data/products';
+import { getWhatsAppURL } from '../../data/products';
 import './About.css';
 
 export default function About() {
-  useEffect(() => {
-    document.title = 'About Us — Laxmi Metals | Metal Supplier & Stockist';
-    window.scrollTo(0, 0);
-  }, []);
 
   const milestones = [
     { year: '1970', event: 'Laxmi Metals founded as a small copper and brass trading firm.' },

@@ -1,11 +1,15 @@
+"use client";
+
 import { useState, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Phone, Mail, Menu, X, ChevronDown } from 'lucide-react';
 import './Navbar.css';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -48,23 +52,25 @@ export default function Navbar() {
       <nav className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
         <div className="container navbar-inner">
           {/* Logo */}
-          <Link to="/" className="navbar-logo" onClick={() => setMobileOpen(false)}>
+          <Link href="/" className="navbar-logo" onClick={() => setMobileOpen(false)}>
             <img src="/logo.svg" alt="Laxmi Metals Logo" style={{ height: '48px', width: 'auto' }} />
           </Link>
 
           {/* Desktop Nav */}
           <ul className="navbar-links">
-            {navLinks.map(link => (
-              <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end={link.to === '/'}
-                  className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}
-                >
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
+            {navLinks.map(link => {
+              const isActive = link.to === '/' ? pathname === '/' : pathname.startsWith(link.to);
+              return (
+                <li key={link.to}>
+                  <Link
+                    href={link.to}
+                    className={`nav-link ${isActive ? 'nav-link-active' : ''}`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           {/* CTA */}
@@ -93,18 +99,20 @@ export default function Navbar() {
         {/* Mobile menu */}
         <div className={`mobile-menu ${mobileOpen ? 'mobile-menu-open' : ''}`}>
           <ul className="mobile-links">
-            {navLinks.map(link => (
-              <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end={link.to === '/'}
-                  className={({ isActive }) => `mobile-link ${isActive ? 'mobile-link-active' : ''}`}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
+            {navLinks.map(link => {
+              const isActive = link.to === '/' ? pathname === '/' : pathname.startsWith(link.to);
+              return (
+                <li key={link.to}>
+                  <Link
+                    href={link.to}
+                    className={`mobile-link ${isActive ? 'mobile-link-active' : ''}`}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <div className="mobile-contact">
             <a href="tel:+919426470442" className="mobile-contact-link">

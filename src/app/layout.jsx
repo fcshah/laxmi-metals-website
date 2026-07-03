@@ -1,13 +1,23 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import Home from './pages/Home';
-import Products from './pages/Products';
-import About from './pages/About';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import Contact from './pages/Contact';
+import '../index.css';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+
+export const metadata = {
+  title: 'Laxmi Metals — Premium Copper, Brass & Metal Supplier in India',
+  description: 'Laxmi Metals is a leading stockist and trader of Copper, Brass, Nickel Silver and Stainless Steel in various forms — Sheets, Rods, Bars, Pipes, and Flats. Contact us for bulk pricing.',
+  keywords: 'copper wire supplier india, brass sheet stockist, copper fittings, brass pipes, brass rods, metal supplier india, laxmi metals',
+  openGraph: {
+    title: 'Laxmi Metals — Premium Copper, Brass & Metal Supplier',
+    description: 'Stockist and trader of Copper, Brass, Nickel Silver and Stainless Steel in all forms.',
+    type: 'website',
+  },
+};
+
+export const viewport = {
+  themeColor: '#0057B8',
+  width: 'device-width',
+  initialScale: 1,
+};
 
 // Floating WhatsApp Button
 function WhatsAppFloat() {
@@ -27,31 +37,24 @@ function WhatsAppFloat() {
   );
 }
 
-// Scroll to top on route change
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-}
-
-export default function App() {
+export default function RootLayout({ children }) {
   return (
-    <>
-      <ScrollToTop />
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/products/:slug" element={<Products />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogPost />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap"
+          rel="stylesheet"
+        />
+        <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+      </head>
+      <body>
+        <Navbar />
+        {children}
+        <Footer />
+        <WhatsAppFloat />
+      </body>
+    </html>
   );
 }

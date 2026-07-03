@@ -1,16 +1,13 @@
-import { useEffect, useState } from 'react';
+"use client";
+
+import { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from 'lucide-react';
-import { getWhatsAppURL } from '../data/products';
+import { getWhatsAppURL } from '../../data/products';
 import './Contact.css';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', phone: '', email: '', product: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    document.title = 'Contact Us — Laxmi Metals | Get a Quote Today';
-    window.scrollTo(0, 0);
-  }, []);
 
   const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value });
 

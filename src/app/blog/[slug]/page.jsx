@@ -1,13 +1,16 @@
+"use client";
+
 import { useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { ArrowLeft, Calendar, Clock, Tag, Phone } from 'lucide-react';
-import { blogPosts } from './Blog';
-import { getWhatsAppURL } from '../data/products';
-import './Blog.css';
+import { blogPosts } from '../page';
+import { getWhatsAppURL } from '../../../data/products';
+import '../Blog.css';
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const navigate = useNavigate();
+  const router = useRouter();
   const post = blogPosts.find(p => p.slug === slug);
   const related = blogPosts.filter(p => p.slug !== slug).slice(0, 3);
 
@@ -15,14 +18,13 @@ export default function BlogPost() {
     if (post) {
       document.title = `${post.title} — Laxmi Metals Blog`;
     }
-    window.scrollTo(0, 0);
   }, [post, slug]);
 
   if (!post) {
     return (
       <div className="not-found">
         <h2>Article not found</h2>
-        <Link to="/blog" className="btn btn-primary">← Back to Blog</Link>
+        <Link href="/blog" className="btn btn-primary">← Back to Blog</Link>
       </div>
     );
   }
@@ -32,7 +34,7 @@ export default function BlogPost() {
       {/* Hero */}
       <div className="page-hero blog-post-hero">
         <div className="container">
-          <button className="back-btn" onClick={() => navigate(-1)} style={{ marginBottom: '20px' }}>
+          <button className="back-btn" onClick={() => router.back()} style={{ marginBottom: '20px' }}>
             <ArrowLeft size={16} /> Back to Blog
           </button>
           <div className="post-meta" style={{ marginBottom: '16px' }}>
@@ -126,7 +128,7 @@ export default function BlogPost() {
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {related.map(r => (
-                <Link key={r.id} to={`/blog/${r.slug}`} style={{
+                <Link key={r.id} href={`/blog/${r.slug}`} style={{
                   display: 'flex',
                   gap: '12px',
                   alignItems: 'flex-start',
